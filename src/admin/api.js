@@ -77,8 +77,78 @@ export function updateBookingStatus(token, id, status) {
   });
 }
 
+export function deleteBooking(token, id) {
+  return request(`/api/bookings/${encodeURIComponent(id)}`, { method: "DELETE", token });
+}
+
 export function fetchTours(token) {
   return request("/api/tours", { token });
+}
+
+export function fetchReviews(token) {
+  return request("/api/reviews", { token });
+}
+
+export function fetchCollections(token) {
+  return request("/api/collections", { token });
+}
+
+export function fetchCollection(token, id) {
+  return request(`/api/collections/${encodeURIComponent(id)}`, { token });
+}
+
+export function createCollection(token, collection) {
+  return request("/api/collections", {
+    method: "POST",
+    token,
+    body: JSON.stringify({
+      name: collection.name,
+      kicker: collection.kicker,
+      title: collection.title,
+      image: collection.image || undefined,
+      imageAlt: collection.imageAlt,
+      description: collection.description || "",
+      bestTime: collection.bestTime,
+      length: collection.length,
+      highlights: collection.highlights,
+      published: collection.published,
+    }),
+  });
+}
+
+export function updateCollection(token, id, collection) {
+  return request(`/api/collections/${encodeURIComponent(id)}`, {
+    method: "PUT",
+    token,
+    body: JSON.stringify({
+      name: collection.name,
+      kicker: collection.kicker,
+      title: collection.title,
+      image: collection.image || undefined,
+      imageAlt: collection.imageAlt,
+      description: collection.description || "",
+      bestTime: collection.bestTime,
+      length: collection.length,
+      highlights: collection.highlights,
+      published: collection.published,
+    }),
+  });
+}
+
+export function deleteCollection(token, id) {
+  return request(`/api/collections/${encodeURIComponent(id)}`, { method: "DELETE", token });
+}
+
+export function deleteReview(token, id) {
+  return request(`/api/reviews/${encodeURIComponent(id)}`, { method: "DELETE", token });
+}
+
+export function approveReview(token, id) {
+  return request(`/api/reviews/${encodeURIComponent(id)}/approve`, { method: "POST", token });
+}
+
+export function hideReview(token, id) {
+  return request(`/api/reviews/${encodeURIComponent(id)}/hide`, { method: "POST", token });
 }
 
 export async function uploadTourImage(token, file) {
@@ -119,7 +189,9 @@ export function createTour(token, tour) {
       category: tour.category,
       location: tour.location,
       summary: tour.summary,
+      description: tour.description || "",
       highlights: tour.highlights,
+      included: tour.included,
       departures: tour.departures,
       seats: tour.seats,
       price: tour.price,
@@ -140,7 +212,9 @@ export function updateTour(token, id, tour) {
       category: tour.category,
       location: tour.location,
       summary: tour.summary,
+      description: tour.description || "",
       highlights: tour.highlights,
+      included: tour.included,
       departures: tour.departures,
       seats: tour.seats,
       price: tour.price,

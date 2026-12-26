@@ -72,6 +72,10 @@ How the site picks the API:
 - If the API does not answer, the home page uses its built-in tours and the
   admin panel shows sample data.
 
+The database is the main source of truth for tours and prices. The built-in
+tour list in src/main.js is only a fallback when the API cannot be reached,
+so its prices must match the database.
+
 The live database holds the tours and bookings. An admin edit on the live
 site changes the data for all users. The live admin login is NOT the default
 admin/vaishali123. The live login is set in the server appsettings.json and
