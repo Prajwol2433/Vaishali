@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run site in browser",
+      "type": "msedge",
+      "request": "launch",
+      "file": "${workspaceFolder}/open-me/index.html",
+      "preLaunchTask": "Build site for Live Server"
+    }
+  ]
+}

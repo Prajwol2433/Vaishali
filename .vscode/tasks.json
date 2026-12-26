@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build site for Live Server",
+      "detail": "Rebuilds the site into dist for Live Server and refreshes the double-click copy in open-me.",
+      "type": "shell",
+      "command": "${workspaceFolder}\\scripts\\build-dist.cmd",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Auto-build site for Live Server (keep running)",
+      "detail": "Rebuilds dist and open-me every time you save a source file. Keep it running and reload the Live Server page.",
+      "type": "shell",
+      "command": "${workspaceFolder}\\scripts\\build-dist.cmd",
+      "args": ["--watch"],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Update from GitHub (keep my fixes)",
+      "detail": "Gets new code from github.com/yoooiu/Vaishali and merges it into this project. Your local fixes and VS Code setup stay.",
+      "type": "shell",
+      "command": "${workspaceFolder}\\scripts\\update-from-github.cmd",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
